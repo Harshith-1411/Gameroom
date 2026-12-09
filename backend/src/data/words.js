@@ -1,0 +1,178 @@
+// Word database for Word Imposter game
+// Each word has: word, theme, difficulty
+
+const words = [
+  // Food
+  { word: 'Pizza', theme: 'food', difficulty: 'easy' },
+  { word: 'Sushi', theme: 'food', difficulty: 'easy' },
+  { word: 'Tacos', theme: 'food', difficulty: 'easy' },
+  { word: 'Burger', theme: 'food', difficulty: 'easy' },
+  { word: 'Pasta', theme: 'food', difficulty: 'easy' },
+  { word: 'Chocolate', theme: 'food', difficulty: 'easy' },
+  { word: 'Cheese', theme: 'food', difficulty: 'easy' },
+  { word: 'Pancakes', theme: 'food', difficulty: 'easy' },
+  { word: 'Popcorn', theme: 'food', difficulty: 'easy' },
+  { word: 'Ice Cream', theme: 'food', difficulty: 'easy' },
+  { word: 'Sandwich', theme: 'food', difficulty: 'easy' },
+  { word: 'Biryani', theme: 'food', difficulty: 'medium' },
+  { word: 'Ramen', theme: 'food', difficulty: 'medium' },
+  { word: 'Croissant', theme: 'food', difficulty: 'medium' },
+  { word: 'Tiramisu', theme: 'food', difficulty: 'hard' },
+  { word: 'Kimchi', theme: 'food', difficulty: 'hard' },
+
+  // Animals
+  { word: 'Elephant', theme: 'animals', difficulty: 'easy' },
+  { word: 'Penguin', theme: 'animals', difficulty: 'easy' },
+  { word: 'Dolphin', theme: 'animals', difficulty: 'easy' },
+  { word: 'Giraffe', theme: 'animals', difficulty: 'easy' },
+  { word: 'Lion', theme: 'animals', difficulty: 'easy' },
+  { word: 'Shark', theme: 'animals', difficulty: 'easy' },
+  { word: 'Panda', theme: 'animals', difficulty: 'easy' },
+  { word: 'Kangaroo', theme: 'animals', difficulty: 'medium' },
+  { word: 'Flamingo', theme: 'animals', difficulty: 'medium' },
+  { word: 'Cheetah', theme: 'animals', difficulty: 'medium' },
+  { word: 'Platypus', theme: 'animals', difficulty: 'hard' },
+  { word: 'Axolotl', theme: 'animals', difficulty: 'hard' },
+
+  // Movies
+  { word: 'Titanic', theme: 'movies', difficulty: 'easy' },
+  { word: 'Avatar', theme: 'movies', difficulty: 'easy' },
+  { word: 'Avengers', theme: 'movies', difficulty: 'easy' },
+  { word: 'Joker', theme: 'movies', difficulty: 'easy' },
+  { word: 'Inception', theme: 'movies', difficulty: 'medium' },
+  { word: 'Interstellar', theme: 'movies', difficulty: 'medium' },
+  { word: 'Matrix', theme: 'movies', difficulty: 'medium' },
+  { word: 'Parasite', theme: 'movies', difficulty: 'hard' },
+  { word: 'Oppenheimer', theme: 'movies', difficulty: 'medium' },
+  { word: 'Barbie', theme: 'movies', difficulty: 'easy' },
+
+  // Sports
+  { word: 'Football', theme: 'sports', difficulty: 'easy' },
+  { word: 'Basketball', theme: 'sports', difficulty: 'easy' },
+  { word: 'Tennis', theme: 'sports', difficulty: 'easy' },
+  { word: 'Cricket', theme: 'sports', difficulty: 'easy' },
+  { word: 'Swimming', theme: 'sports', difficulty: 'easy' },
+  { word: 'Volleyball', theme: 'sports', difficulty: 'easy' },
+  { word: 'Badminton', theme: 'sports', difficulty: 'easy' },
+  { word: 'Skateboarding', theme: 'sports', difficulty: 'medium' },
+  { word: 'Fencing', theme: 'sports', difficulty: 'hard' },
+  { word: 'Archery', theme: 'sports', difficulty: 'medium' },
+
+  // Geography
+  { word: 'Amazon', theme: 'geography', difficulty: 'easy' },
+  { word: 'Everest', theme: 'geography', difficulty: 'easy' },
+  { word: 'Sahara', theme: 'geography', difficulty: 'easy' },
+  { word: 'Niagara', theme: 'geography', difficulty: 'medium' },
+  { word: 'Antarctica', theme: 'geography', difficulty: 'easy' },
+  { word: 'Venice', theme: 'geography', difficulty: 'easy' },
+  { word: 'Tokyo', theme: 'geography', difficulty: 'easy' },
+  { word: 'Colosseum', theme: 'geography', difficulty: 'medium' },
+  { word: 'Fjord', theme: 'geography', difficulty: 'hard' },
+  { word: 'Archipelago', theme: 'geography', difficulty: 'hard' },
+
+  // Technology
+  { word: 'Smartphone', theme: 'technology', difficulty: 'easy' },
+  { word: 'Internet', theme: 'technology', difficulty: 'easy' },
+  { word: 'Robot', theme: 'technology', difficulty: 'easy' },
+  { word: 'Satellite', theme: 'technology', difficulty: 'medium' },
+  { word: 'Algorithm', theme: 'technology', difficulty: 'medium' },
+  { word: 'Blockchain', theme: 'technology', difficulty: 'hard' },
+  { word: 'Microchip', theme: 'technology', difficulty: 'medium' },
+  { word: 'Virtual Reality', theme: 'technology', difficulty: 'medium' },
+  { word: 'Chatbot', theme: 'technology', difficulty: 'easy' },
+  { word: 'Drone', theme: 'technology', difficulty: 'easy' },
+
+  // Everyday Life
+  { word: 'Umbrella', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Alarm Clock', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Toothbrush', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Elevator', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Mirror', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Pillow', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Calendar', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Traffic Light', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Backpack', theme: 'everyday', difficulty: 'easy' },
+  { word: 'Receipt', theme: 'everyday', difficulty: 'medium' },
+
+  // School
+  { word: 'Homework', theme: 'school', difficulty: 'easy' },
+  { word: 'Blackboard', theme: 'school', difficulty: 'easy' },
+  { word: 'Pencil', theme: 'school', difficulty: 'easy' },
+  { word: 'Library', theme: 'school', difficulty: 'easy' },
+  { word: 'Exam', theme: 'school', difficulty: 'easy' },
+  { word: 'Cafeteria', theme: 'school', difficulty: 'easy' },
+  { word: 'Principal', theme: 'school', difficulty: 'easy' },
+  { word: 'Detention', theme: 'school', difficulty: 'medium' },
+  { word: 'Report Card', theme: 'school', difficulty: 'easy' },
+  { word: 'Graduation', theme: 'school', difficulty: 'easy' },
+
+  // College
+  { word: 'Dormitory', theme: 'college', difficulty: 'easy' },
+  { word: 'Thesis', theme: 'college', difficulty: 'medium' },
+  { word: 'Internship', theme: 'college', difficulty: 'easy' },
+  { word: 'Professor', theme: 'college', difficulty: 'easy' },
+  { word: 'Campus', theme: 'college', difficulty: 'easy' },
+  { word: 'Scholarship', theme: 'college', difficulty: 'medium' },
+  { word: 'Cafeteria', theme: 'college', difficulty: 'easy' },
+  { word: 'Semester', theme: 'college', difficulty: 'easy' },
+  { word: 'Tuition', theme: 'college', difficulty: 'medium' },
+  { word: 'Dissertation', theme: 'college', difficulty: 'hard' },
+
+  // Gaming
+  { word: 'Minecraft', theme: 'gaming', difficulty: 'easy' },
+  { word: 'Fortnite', theme: 'gaming', difficulty: 'easy' },
+  { word: 'Controller', theme: 'gaming', difficulty: 'easy' },
+  { word: 'Respawn', theme: 'gaming', difficulty: 'easy' },
+  { word: 'Loot Box', theme: 'gaming', difficulty: 'easy' },
+  { word: 'Speedrun', theme: 'gaming', difficulty: 'medium' },
+  { word: 'Dungeon', theme: 'gaming', difficulty: 'easy' },
+  { word: 'Achievement', theme: 'gaming', difficulty: 'easy' },
+  { word: 'Esports', theme: 'gaming', difficulty: 'medium' },
+  { word: 'Emulator', theme: 'gaming', difficulty: 'hard' },
+
+  // Internet / Memes
+  { word: 'Meme', theme: 'internet', difficulty: 'easy' },
+  { word: 'Viral', theme: 'internet', difficulty: 'easy' },
+  { word: 'Influencer', theme: 'internet', difficulty: 'easy' },
+  { word: 'Selfie', theme: 'internet', difficulty: 'easy' },
+  { word: 'Hashtag', theme: 'internet', difficulty: 'easy' },
+  { word: 'Streaming', theme: 'internet', difficulty: 'easy' },
+  { word: 'Trolling', theme: 'internet', difficulty: 'medium' },
+  { word: 'Doxxing', theme: 'internet', difficulty: 'hard' },
+  { word: 'Clout', theme: 'internet', difficulty: 'easy' },
+  { word: 'Dark Mode', theme: 'internet', difficulty: 'easy' },
+
+  // Travel
+  { word: 'Passport', theme: 'travel', difficulty: 'easy' },
+  { word: 'Airport', theme: 'travel', difficulty: 'easy' },
+  { word: 'Backpacking', theme: 'travel', difficulty: 'easy' },
+  { word: 'Hotel', theme: 'travel', difficulty: 'easy' },
+  { word: 'Souvenir', theme: 'travel', difficulty: 'easy' },
+  { word: 'Layover', theme: 'travel', difficulty: 'medium' },
+  { word: 'Hostel', theme: 'travel', difficulty: 'easy' },
+  { word: 'Visa', theme: 'travel', difficulty: 'easy' },
+  { word: 'Jet Lag', theme: 'travel', difficulty: 'easy' },
+  { word: 'Itinerary', theme: 'travel', difficulty: 'medium' },
+
+  // Relationships
+  { word: 'Crush', theme: 'relationships', difficulty: 'easy' },
+  { word: 'Ghosting', theme: 'relationships', difficulty: 'easy' },
+  { word: 'Blind Date', theme: 'relationships', difficulty: 'easy' },
+  { word: 'Proposal', theme: 'relationships', difficulty: 'easy' },
+  { word: 'Anniversary', theme: 'relationships', difficulty: 'easy' },
+  { word: 'Jealousy', theme: 'relationships', difficulty: 'medium' },
+  { word: 'Boundaries', theme: 'relationships', difficulty: 'medium' },
+  { word: 'Matchmaker', theme: 'relationships', difficulty: 'easy' },
+
+  // Weird / Random
+  { word: 'Quicksand', theme: 'weird', difficulty: 'medium' },
+  { word: 'Time Travel', theme: 'weird', difficulty: 'easy' },
+  { word: 'Telepathy', theme: 'weird', difficulty: 'medium' },
+  { word: 'Déjà Vu', theme: 'weird', difficulty: 'medium' },
+  { word: 'Conspiracy', theme: 'weird', difficulty: 'medium' },
+  { word: 'Glitch', theme: 'weird', difficulty: 'easy' },
+  { word: 'Parallel Universe', theme: 'weird', difficulty: 'medium' },
+  { word: 'Superstition', theme: 'weird', difficulty: 'hard' },
+];
+
+module.exports = { words };
