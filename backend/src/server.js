@@ -1,4 +1,6 @@
-require('dotenv').config({ quiet: true });
+const path = require('path');
+const fs = require('fs');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env'), quiet: true });
 const express = require('express');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
@@ -1825,6 +1827,19 @@ app.get('/health', (req, res) => {
 app.get('/themes', (req, res) => {
   res.json({ themes: THEMES });
 });
+
+// Serve built frontend in single-server production mode (if frontend/dist exists)
+const frontendDistPath = path.resolve(__dirname, '../../frontend/dist');
+const frontendIndexPath = path.join(frontendDistPath, 'index.html');
+if (fs.existsSync(frontendIndexPath)) {
+  app.use(express.static(frontendDistPath));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/socket.io')) {
+      return next();
+    }
+    return res.sendFile(frontendIndexPath);
+  });
+}
 
 const PORT = process.env.PORT || 3001;
 httpServer.listen(PORT, () => {

@@ -76,25 +76,22 @@ npm run dev
 
 ---
 
-## 🌐 Production Deployment (Netlify + Node Backend)
+## 🌐 Production Deployment (Single Server — Frontend + Backend Together)
 
-### Frontend on Netlify
-The root `netlify.toml` configures Netlify automatically:
-- **Base directory**: `frontend`
-- **Build command**: `npm run build`
-- **Publish directory**: `dist`
-- **SPA Redirect**: `/* -> /index.html (200)`
+`backend/src/server.js` automatically serves the built `frontend/dist` React app alongside Express + Socket.IO on the same port, so you only need **one** Node service (e.g. **Render**, **Railway**, or **Fly.io** — platforms like Netlify Functions do not support persistent Socket.IO WebSockets or shared in-memory rooms).
 
-In **Netlify → Site configuration → Environment variables**:
-- `VITE_BACKEND_URL` = `https://your-backend-service.onrender.com` *(your deployed Node + Socket.IO server URL)*
+### Render / Railway / Fly.io Settings
+- **Root Directory**: *(repo root)*
+- **Build Command**: `npm run build`
+- **Start Command**: `npm start`
 
-> **Note on Netlify Functions**: Because Multi-Device rooms rely on persistent **Socket.IO WebSocket** connections and in-memory room state, the Express + Socket.IO backend (`backend/src/server.js`) cannot run as stateless Netlify Functions. Deploy `backend/` to a WebSocket-capable Node host (such as **Render**, **Railway**, or **Fly.io**) and point `VITE_BACKEND_URL` to it. (Single Device Pass & Play also works standalone offline in the browser.)
-
-### Backend Environment Variables (Render / Railway / Fly.io)
-- `OPENROUTER_API_KEY` = your OpenRouter key
+### Environment Variables (on your single host)
+- `OPENROUTER_API_KEY` = your OpenRouter API key
 - `OPENROUTER_MODEL` = `openrouter/free`
 - `NODE_ENV` = `production`
-- `CORS_ORIGIN` = `https://your-site.netlify.app`
+- `PORT` = *(injected automatically by host; defaults to `3001`)*
+
+*(Optional: if you ever deploy `frontend/` separately on Netlify with `netlify.toml`, set `VITE_BACKEND_URL` in Netlify and `CORS_ORIGIN` on the backend.)*
 
 ---
 
@@ -102,7 +99,8 @@ In **Netlify → Site configuration → Environment variables**:
 
 ```
 Game_room/
-├── netlify.toml                    # Netlify build & SPA redirect config
+├── package.json                    # Root 1-server build & start scripts
+├── netlify.toml                    # Optional Netlify static frontend config
 ├── backend/
 │   ├── .env.example                # Backend environment template
 │   └── src/
@@ -110,7 +108,7 @@ Game_room/
 │       ├── games/                  # Word Imposter & Question Imposter engines
 │       ├── services/openrouter.js  # AI question generator
 │       ├── utils/helpers.js        # Room codes, player IDs, colors
-│       └── server.js               # Express + Socket.IO server
+│       └── server.js               # Express + Socket.IO + static frontend server
 ├── frontend/
 │   ├── .env.example                # Frontend environment template
 │   └── src/
